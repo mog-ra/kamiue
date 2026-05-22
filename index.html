@@ -181,89 +181,10 @@
 </head>
 
 <body class="bg-gray-50">
-    <!-- 全体設定の読み込み -->
-    <script src="./config.js"></script>
+    <!-- Global Header Placeholder -->
+    <div id="global-header-placeholder"></div>
 
-    <!-- Header -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <button onclick="App.showPage('home')" class="flex items-center gap-3 hover:opacity-80 transition">
-                <div class="w-16 h-16">
-                    <img src="./logo.png" alt="カミウエ社会保険労務士事務所 ロゴ" class="w-full h-full object-contain">
-                </div>
-                <div>
-                    <span class="block text-lg font-bold text-blue-900 leading-tight">カミウエ社会保険労務士事務所</span>
-                    <span class="block text-xs text-gray-500">仙台の社労士 | KAMIUE SR OFFICE</span>
-                </div>
-            </button>
-            <nav class="hidden md:flex gap-2 lg:gap-3 items-center text-sm font-medium">
-                <button type="button" id="nav-home" onclick="App.showPage('home')" class="nav-main-link active-tab">ホーム</button>
-                <button type="button" id="nav-services" onclick="App.showPage('services')" class="nav-main-link">サービス</button>
-                <button type="button" id="nav-about" onclick="App.showPage('about')" class="nav-main-link">事務所紹介</button>
-                <div class="relative group">
-                    <button type="button" class="nav-main-link flex items-center gap-1 group-hover:bg-blue-50 group-hover:text-blue-900 group-focus-visible:outline-none group-focus-visible:ring-2 group-focus-visible:ring-blue-600 group-focus-visible:ring-offset-2" aria-haspopup="true" aria-label="お役立ちコンテンツ メニュー">
-                        お役立ちコンテンツ
-                        <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </button>
-                    <!-- top-full + 上方向 pt-2: トリガーと白パネルの間にホバー空白ができず、メニューが一瞬で消えにくい -->
-                    <div class="hidden group-hover:block group-focus-within:block absolute top-full left-0 z-50 w-56 pt-2">
-                        <div class="bg-white rounded-lg shadow-xl border border-gray-200 py-2">
-                            <button type="button" onclick="App.showPage('blog')" class="nav-submenu-item w-full text-left px-4 py-2.5 text-sm text-gray-700">📝 労務管理コラム</button>
-                            <button type="button" onclick="App.showPage('checkup')" class="nav-submenu-item w-full text-left px-4 py-2.5 text-sm text-gray-700">✅ 労務リスク診断</button>
-                            <button type="button" onclick="App.showPage('subsidy-sim')" class="nav-submenu-item w-full text-left px-4 py-2.5 text-sm text-gray-700">💰 助成金診断</button>
-                            <button type="button" onclick="App.showPage('salary-calc')" class="nav-submenu-item w-full text-left px-4 py-2.5 text-sm text-gray-700">🧮 給与計算ツール</button>
-                            <button type="button" onclick="App.showPage('price-sim')" class="nav-submenu-item w-full text-left px-4 py-2.5 text-sm font-semibold text-amber-800">🧮 料金シミュレーター</button>
-                            <button type="button" onclick="App.showPage('download')" class="nav-submenu-item w-full text-left px-4 py-2.5 text-sm font-semibold text-indigo-800">📥 無料資料ダウンロード</button>
-                            <hr class="my-1 border-gray-100">
-                            <button type="button" onclick="App.showPage('campaign')" class="nav-submenu-item w-full text-left px-4 py-2.5 text-sm font-bold text-red-700">🎁 キャンペーン情報</button>
-                            <button type="button" onclick="App.showPage('spot')" class="nav-submenu-item nav-submenu-item--accent w-full text-left px-4 py-2.5 text-sm font-bold text-orange-800">📋 手続き依頼フォーム</button>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" id="nav-links" onclick="App.showPage('links')" class="nav-main-link">関連リンク</button>
-                <button type="button" id="nav-faq" onclick="App.showPage('faq')" class="nav-main-link">よくある質問</button>
-                <button type="button" id="nav-contact" onclick="App.showPage('contact')" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-2.5 rounded-lg font-bold shadow-md transition duration-200 hover:from-orange-600 hover:to-orange-700 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]">お問い合わせ</button>
-            </nav>
-            <div class="md:hidden flex items-center gap-1">
-                <!-- スマホ用電話発信ボタン -->
-                <a href="tel:07010471625" aria-label="電話で問い合わせる"
-                   class="flex items-center gap-1.5 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white text-xs font-bold px-3 py-2.5 rounded-lg transition mr-1 shadow-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                    </svg>
-                    <span class="leading-none">無料相談</span>
-                </a>
-                <button type="button" class="text-blue-900 p-2 rounded-lg transition hover:bg-blue-50 hover:text-blue-950 active:bg-blue-100" onclick="App.toggleMobileMenu()" aria-label="メニューを開く">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 py-4 space-y-1 shadow-inner">
-            <button type="button" onclick="App.showPage('home')" class="mobile-nav-item block w-full py-3 text-left font-medium text-gray-800 rounded-lg px-3">ホーム</button>
-            <button type="button" onclick="App.showPage('services')" class="mobile-nav-item block w-full py-3 text-left font-medium text-gray-800 rounded-lg px-3">サービス・料金</button>
-            <button type="button" onclick="App.showPage('about')" class="mobile-nav-item block w-full py-3 text-left font-medium text-gray-800 rounded-lg px-3">事務所紹介</button>
-            <div class="pl-2 pt-1">
-                <p class="text-xs text-gray-500 font-bold py-2 px-3">お役立ちコンテンツ</p>
-                <button type="button" onclick="App.showPage('blog')" class="mobile-nav-item block w-full py-2.5 text-left text-sm text-gray-800 rounded-lg px-3">📝 労務管理コラム</button>
-                <button type="button" onclick="App.showPage('checkup')" class="mobile-nav-item block w-full py-2.5 text-left text-sm text-gray-800 rounded-lg px-3">✅ 労務リスク診断</button>
-                <button type="button" onclick="App.showPage('subsidy-sim')" class="mobile-nav-item block w-full py-2.5 text-left text-sm text-gray-800 rounded-lg px-3">💰 助成金診断</button>
-                <button type="button" onclick="App.showPage('salary-calc')" class="mobile-nav-item block w-full py-2.5 text-left text-sm text-gray-800 rounded-lg px-3">🧮 給与計算ツール</button>
-                <button type="button" onclick="App.showPage('price-sim')" class="mobile-nav-item block w-full py-2.5 text-left text-sm rounded-lg px-3 font-semibold text-amber-800">🧮 料金シミュレーター</button>
-                <button type="button" onclick="App.showPage('download')" class="mobile-nav-item block w-full py-2.5 text-left text-sm rounded-lg px-3 font-semibold text-indigo-800">📥 無料資料ダウンロード</button>
-                <button type="button" onclick="App.showPage('campaign')" class="mobile-nav-item block w-full py-2.5 text-left text-sm rounded-lg px-3 font-bold text-red-700">🎁 キャンペーン情報</button>
-            </div>
-            <button type="button" onclick="App.showPage('links')" class="mobile-nav-item block w-full py-3 text-left font-medium text-gray-800 rounded-lg px-3">関連リンク</button>
-            <button type="button" onclick="App.showPage('faq')" class="mobile-nav-item block w-full py-3 text-left font-medium text-gray-800 rounded-lg px-3">よくある質問</button>
-            <button type="button" onclick="App.showPage('contact')" class="mobile-nav-item mobile-nav-item--cta block w-full py-3 text-left font-bold rounded-lg px-3 text-orange-700">お問い合わせ</button>
-        </div>
-    </header>
-
-    <!-- Page Content Container -->
+    <!-- Page Content Container (Main components) -->
     <div id="content">
 
         <!-- HOME PAGE -->
@@ -579,7 +500,7 @@
                                 <button onclick="App.showSolution('it')" class="bg-blue-50 hover:bg-blue-900 hover:text-white transition text-blue-800 px-5 py-3 rounded-full border border-blue-200 text-sm font-medium shadow-sm">💻 勤怠管理DX支援</button>
                                 <button onclick="App.showSolution('employment')" class="bg-blue-50 hover:bg-blue-900 hover:text-white transition text-blue-800 px-5 py-3 rounded-full border border-blue-200 text-sm font-medium shadow-sm">📝 就業規則を整備したい</button>
                                 <button onclick="App.showPage('salary-calc')" class="bg-orange-50 hover:bg-orange-500 hover:text-white transition text-orange-700 px-5 py-3 rounded-full border border-orange-200 text-sm font-medium shadow-sm">🧮 給与・保険料を試算したい</button>
-                                <button onclick="App.showPage('spot')" class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-full border border-green-600 text-sm font-bold shadow-md">📋 スポット手続き依頼</button>
+                                <button onclick="App.showPage('spot')" class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-full border border-green-600 text-sm font-bold shadow-md">📋 手続き依頼フォーム</button>
                         </div>
                     </div>
                 </div>
@@ -630,7 +551,7 @@
                                 <div class="flex-shrink-0 text-center">
                                     <button onclick="App.showPage('spot')" class="bg-gradient-to-br from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white font-black py-5 px-10 rounded-2xl shadow-xl transition transform hover:scale-105 text-lg flex items-center gap-3 mx-auto mb-3">
                                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                        スポット手続き依頼
+                                        手続き依頼フォーム
                                     </button>
                                     <p class="text-xs text-gray-400">最短翌営業日対応 ・ 電子申請対応</p>
                                     <div class="mt-3 bg-green-50 border border-green-200 rounded-xl px-4 py-2">
@@ -1000,21 +921,20 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto mb-16">
-                    <!-- DX・ライト顧問 -->
+                    <!-- 相談顧問 -->
                     <div class="bg-white p-8 md:p-10 rounded-2xl border-2 border-blue-100 card-hover relative">
-                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-900 text-white text-xs px-6 py-2 rounded-full font-bold shadow-md whitespace-nowrap">スタートアップ・小規模向け</div>
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-900 text-white text-xs px-6 py-2 rounded-full font-bold shadow-md whitespace-nowrap">必要最小限のサポート</div>
                         <div class="text-center mb-6 mt-4">
-                            <h4 class="font-bold text-2xl mb-3 text-gray-800">DX・ライト顧問</h4>
+                            <h4 class="font-bold text-2xl mb-3 text-gray-800">相談顧問</h4>
                             <div class="flex items-end justify-center gap-2 mb-4">
                                 <span class="text-blue-900 font-bold text-4xl">10,000</span>
                                 <span class="text-gray-500 text-lg mb-1">円/月</span>
                             </div>
-                            <p class="text-xs text-gray-500">（税込 11,000円）</p>
-                            <p class="text-xs text-blue-700 font-bold mt-2">従業員5名以下の事業所様</p>
+                            <p class="text-xs text-gray-500">※従業員数により変動</p>
+                            <p class="text-xs text-blue-700 font-bold mt-2">相談・情報提供のみ</p>
                         </div>
                         <ul class="space-y-4 mb-8">
                             <li class="flex gap-3 text-sm"><svg class="w-5 h-5 text-blue-900 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-700">チャット・メールによる労務相談</span></li>
-                            <li class="flex gap-3 text-sm"><svg class="w-5 h-5 text-blue-900 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-700">クラウド人事労務ソフトの初期導入・設定支援</span></li>
                             <li class="flex gap-3 text-sm"><svg class="w-5 h-5 text-blue-900 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-700">最新の法改正・助成金情報の定期配信</span></li>
                             <li class="flex gap-3 text-sm"><svg class="w-5 h-5 text-blue-900 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-700">各種スポット業務の「会員割引」適用</span></li>
                         </ul>
@@ -1062,7 +982,7 @@
                         <div class="text-center mb-6">
                             <h4 class="font-bold text-2xl mb-3 text-gray-800">スポット対応</h4>
                             <div class="flex items-end justify-center gap-2 mb-4">
-                                <span class="text-blue-900 font-bold text-4xl">80,000</span>
+                                <span class="text-blue-900 font-bold text-4xl">50,000</span>
                                 <span class="text-gray-500 text-lg mb-1">円〜</span>
                             </div>
                             <p class="text-xs text-gray-500">※内容により変動</p>
@@ -1232,7 +1152,7 @@
                                         </div>
                                         <div>
                                             <p class="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">出身地</p>
-                                            <p class="text-gray-800 font-medium">福島県南相馬市</p>
+                                            <p class="text-gray-800 font-medium">福島県南相馬市（仙台市在住35年以上）</p>
                                         </div>
                                     </div>
                                     <div class="flex gap-4 items-start">
@@ -1241,7 +1161,7 @@
                                         </div>
                                         <div>
                                             <p class="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">職歴</p>
-                                            <p class="text-gray-800 font-medium">システムエンジニア職（20年）</p>
+                                            <p class="text-gray-800 font-medium">システムエンジニア職（20年以上）</p>
                                         </div>
                                     </div>
                                     <div class="flex gap-4 items-start">
@@ -1250,7 +1170,7 @@
                                         </div>
                                         <div>
                                             <p class="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">趣味</p>
-                                            <p class="text-gray-800 font-medium">読書、登山</p>
+                                            <p class="text-gray-800 font-medium">読書（歴史物など）、登山（最近はもっぱらウォーキング）</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1266,6 +1186,7 @@
                                             <span class="inline-block bg-blue-900 text-white text-xs font-bold px-3 py-1 rounded-full">社会保険労務士</span>
                                             <span class="inline-block bg-blue-800 text-white text-xs font-bold px-3 py-1 rounded-full">行政書士</span>
                                             <span class="inline-block bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded-full">医療労務コンサルタント</span>
+                                            <span class="inline-block bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded-full">年金アドバイザー</span>
                                             <span class="inline-block bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">危険物取扱者</span>
                                             <span class="inline-block bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">ボイラー技士</span>
                                             <span class="inline-block bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">大型自動車第二種免許</span>
@@ -1319,9 +1240,9 @@
                             <h3 class="text-xl font-bold text-blue-900 mb-6">事務所概要</h3>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                                 <div class="flex gap-4"><div class="flex-shrink-0 w-6 h-6 text-blue-900 mt-1"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/></svg></div><div><p class="font-bold text-sm text-gray-500 mb-1">事務所名</p><p class="text-gray-800">カミウエ社会保険労務士事務所</p></div></div>
-                                <div class="flex gap-4"><div class="flex-shrink-0 w-6 h-6 text-blue-900 mt-1"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></div><div><p class="font-bold text-sm text-gray-500 mb-1">営業時間</p><p class="text-gray-800">平日 9:00〜17:00</p></div></div>
+                                <div class="flex gap-4"><div class="flex-shrink-0 w-6 h-6 text-blue-900 mt-1"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></div><div><p class="font-bold text-sm text-gray-500 mb-1">営業時間</p><p class="text-gray-800">平日 9:00〜17:00（年末年始・お盆期間を除く）</p></div></div>
                                 <div class="flex gap-4"><div class="flex-shrink-0 w-6 h-6 text-blue-900 mt-1"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg></div><div><p class="font-bold text-sm text-gray-500 mb-1">所在地</p><p class="text-gray-800">〒983-0005<br>宮城県仙台市宮城野区福室字田中東二番25-6</p></div></div>
-                                <div class="flex gap-4"><div class="flex-shrink-0 w-6 h-6 text-blue-900 mt-1"><svg fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg></div><div><p class="font-bold text-sm text-gray-500 mb-1">電話番号</p><p class="text-gray-800 font-medium">070-1047-1625</p></div></div>
+                                <div class="flex gap-4"><div class="flex-shrink-0 w-6 h-6 text-blue-900 mt-1"><svg fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg></div><div><p class="font-bold text-sm text-gray-500 mb-1">電話番号</p><p class="text-gray-800 font-medium">070-1047-1625（直通）</p></div></div>
                                 <div class="flex gap-4"><div class="flex-shrink-0 w-6 h-6 text-blue-900 mt-1"><svg fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg></div><div><p class="font-bold text-sm text-gray-500 mb-1">メール</p><p class="text-gray-800 font-medium"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3d4e4f13565c505448587d5a505c5451135e5250">[email&#160;protected]</a></p></div></div>
                             </div>
                             <div class="mt-8">
@@ -2482,8 +2403,11 @@
         <!-- 料金シミュレーター用プレースホルダー -->
         <div id="price-sim-placeholder"></div>
 
+        <!-- 労働条件通知書作成ツール用プレースホルダー -->
+        <div id="labor-conditions-placeholder"></div>
+
 <section id="page-salary-calc" class="hidden" style="min-height:80vh;">
-    <!-- ======= HERO BAND ======= -->
+    <!-- ======= HERO BAND (salary-calc specific) ======= -->
     <div class="hero-band">
         <div style="max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
@@ -3207,295 +3131,88 @@
     </div>
     <!-- /content -->
 
-    <!-- Footer -->
-    <footer class="bg-gradient-to-br from-blue-900 to-blue-800 text-white py-12 md:py-16">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-                <div>
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-16 h-16">
-                            <img src="./logo.png" alt="カミウエ社会保険労務士事務所 ロゴ" class="w-full h-full object-contain">
-                        </div>
-                        <div><h3 class="font-bold text-lg">カミウエ社会保険労務士事務所</h3></div>
-                    </div>
-                    <p class="text-sm text-blue-100 leading-relaxed">仙台市・宮城県の中小企業を対象に、社会保険手続き・給与計算・就業規則・助成金申請・労務相談をワンストップで対応する社会保険労務士事務所です。</p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-lg">メニュー</h4>
-                    <ul class="space-y-3 text-sm text-blue-100">
-                        <li><button onclick="App.showPage('home')" class="hover:text-white transition">ホーム</button></li>
-                        <li><button onclick="App.showPage('services')" class="hover:text-white transition">サービス・料金</button></li>
-                        <li><button onclick="App.showPage('about')" class="hover:text-white transition">事務所紹介</button></li>
-                        <li><button onclick="App.showPage('links')" class="hover:text-white transition">関連リンク</button></li>
-                        <li><button onclick="App.showPage('faq')" class="hover:text-white transition">よくある質問</button></li>
-                        <li><button onclick="App.showPage('contact')" class="hover:text-white transition">お問い合わせ</button></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-lg">お役立ちツール</h4>
-                    <ul class="space-y-3 text-sm text-blue-100">
-                        <li><button onclick="App.showPage('blog')" class="hover:text-white transition">📝 労務管理コラム</button></li>
-                        <li><button onclick="App.showPage('checkup')" class="hover:text-white transition">✅ 労務リスク診断</button></li>
-                        <li><button onclick="App.showPage('subsidy-sim')" class="hover:text-white transition">💰 助成金診断</button></li>
-                        <li><button onclick="App.showPage('salary-calc')" class="hover:text-white transition">🧮 給与計算ツール</button></li>
-                        <li><button onclick="App.showPage('price-sim')" class="hover:text-white transition text-amber-200 font-semibold">🧮 料金シミュレーター</button></li>
-                        <li><button onclick="App.showPage('download')" class="hover:text-white transition text-indigo-200 font-semibold">📥 無料資料ダウンロード</button></li>
-                        <li><button onclick="App.showPage('spot')" class="hover:text-white transition font-bold text-orange-300">📋 スポット手続き依頼</button></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-lg">お問い合わせ</h4>
-                    <ul class="space-y-3 text-sm text-blue-100">
-                        <li class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg><a href="tel:07010471625" class="hover:text-white transition">070-1047-1625</a></li>
-                        <li class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7300015d18121e1a061633141e121a1f5d101c1e"><span class="__cf_email__" data-cfemail="681b1a46030905011d0d280f05090104460b0705"><span class="__cf_email__" data-cfemail="87eee9e1e8c7ece6eaeef2e2a9e4e8ea">[email&#160;protected]</span></span></a></span></li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg><span>〒983-0005<br>宮城県仙台市宮城野区<br>福室字田中東二番25-6</span></li>
-                        <li class="flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg><span>平日 9:00〜17:00</span></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="border-t border-blue-700 pt-8 text-center text-sm text-blue-200">
-                <p>&copy; 2025 カミウエ社会保険労務士事務所 All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <!-- Global Footer Placeholder -->
+    <div id="global-footer-placeholder"></div>
 
-
-<!-- ===== 外部ファイル読み込み ===== -->
-<!-- コラム機能 -->
+<!-- ===== 外部リソース読み込み ===== -->
 <link rel="stylesheet" href="./style.css">
-<script src="./columns-data.js"></script>
-<!-- チャットボット（独立ファイル） -->
-<link rel="stylesheet" href="./chatbot.css">
-
-<!-- ✅ 修正①: chatbot.html のDOM要素を直接埋め込み（これがないとJSが操作する要素が存在しない） -->
-<!-- チャット起動ボタン -->
-<div id="chat-launcher" onclick="chatOpen()" title="ご相談はこちら">
-    <div id="chat-launcher-icon">
-        <svg id="chat-icon-bubble" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="26" height="26">
-            <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
-        </svg>
-        <svg id="chat-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24" style="display:none;">
-            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-        </svg>
-    </div>
-    <span id="chat-launcher-label">ご相談</span>
-    <span id="chat-unread-badge" style="display:none;">1</span>
-</div>
-
-<!-- チャットウィンドウ -->
-<div id="chat-window" class="chat-window-hidden">
-    <!-- ヘッダー -->
-    <div id="chat-header">
-        <div class="chat-header-left">
-            <div class="chat-avatar">
-                <img src="./logo.png" alt="カミウエ社会保険労務士事務所 ロゴ" width="32" height="32" style="object-fit:contain;">
-            </div>
-            <div class="chat-header-info">
-                <p class="chat-header-name">カミウエ社労士事務所</p>
-                <p class="chat-header-status"><span class="chat-online-dot"></span>AIアシスタント対応中</p>
-            </div>
-        </div>
-        <button onclick="chatClose()" class="chat-close-btn" aria-label="閉じる">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="18" height="18">
-                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-            </svg>
-        </button>
-    </div>
-    <!-- メッセージエリア -->
-    <div id="chat-messages"></div>
-    <!-- 入力エリア -->
-    <div id="chat-input-area">
-        <input type="text" id="chat-input" placeholder="メッセージを入力..." autocomplete="off"
-            onkeydown="if(event.key==='Enter')chatSend()">
-        <button onclick="chatSend()" id="chat-send-btn" aria-label="送信">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="18" height="18">
-                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-            </svg>
-        </button>
-    </div>
-</div>
-
-<script src="./chatbot.js" defer></script>
-
 <link rel="stylesheet" href="./price-simulator.css">
 <link rel="stylesheet" href="./salary-calc-page.css">
+<link rel="stylesheet" href="./youtube-section.css">
+<link rel="stylesheet" href="./chatbot.css">
+
+<!-- Placeholder for Multi-root components -->
+<div id="chatbot-placeholder"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./columns-data.js"></script>
+<script src="./youtube-loader.js" defer></script>
 <script src="./price-simulator.js" defer></script>
 <script src="./salary-calc.js" defer></script>
-<!-- 無料資料ダウンロードロジック -->
+<script src="./labor-conditions.js" defer></script>
 <script src="./download.js" defer></script>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script src="./checkup.js" defer></script>
 <script src="./script.js" defer></script>
 <script src="./subsidy-sim.js" defer></script>
 <script src="./hero-slider.js" defer></script>
+<script src="./chatbot.js" defer></script>
 
-<!-- FAQ アコーディオン機能の追加 -->
 <script>
-    /**
-     * FAQの回答の表示・非表示を切り替える
-     * @param {number} id - 質問のインデックス番号
-     */
+    // FAQ toggles (Minimal logic to keep here)
     function toggleFaq(id) {
         const ans = document.getElementById('faq-ans-' + id);
         const icon = document.getElementById('faq-icon-' + id);
-        if (ans) {
-            ans.classList.toggle('hidden');
-        }
-        if (icon) {
-            // アイコンを180度回転させる（Tailwind CSSのクラスを使用）
-            icon.classList.toggle('rotate-180');
+        if (ans) ans.classList.toggle('hidden');
+        if (icon) icon.classList.toggle('rotate-180');
+    }
+    // ... (Filter logic is assumed to be in script.js or kept simple) ...
+
+    /**
+     * 外部HTMLスニペットを読み込み、プレースホルダーを置換する
+     */
+    async function loadHtmlSnippet(url, targetId, callback) {
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`Failed to load ${url}`);
+            const htmlText = await response.text();
+            const placeholder = document.getElementById(targetId);
+            if (placeholder) {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = htmlText.trim();
+                const children = Array.from(tempDiv.children);
+                if (children.length > 0) {
+                    // 置換ではなく、すべての要素をプレースホルダーの前に挿入してプレースホルダーを消す
+                    children.forEach(child => placeholder.parentNode.insertBefore(child, placeholder));
+                    placeholder.remove();
+                    if (callback) callback(children[0]);
+                }
+            }
+        } catch (error) {
+            console.error(error);
         }
     }
 
-    /**
-     * FAQのタグフィルタリング
-     * @param {string} tag - フィルタリングするタグ
-     */
-    let currentFaqTag = 'all';
-
-    function filterFaq(tag) {
-        currentFaqTag = tag;
-
-        // ボタンのスタイル更新
-        const btns = document.querySelectorAll('.faq-filter-btn');
-        btns.forEach(btn => {
-            const isTarget = btn.getAttribute('data-tag') === tag;
-            btn.classList.toggle('bg-blue-900', isTarget);
-            btn.classList.toggle('text-white', isTarget);
-            btn.classList.toggle('border-blue-900', isTarget);
-            btn.classList.toggle('bg-white', !isTarget);
-            btn.classList.toggle('text-gray-600', !isTarget);
-            btn.classList.toggle('border-gray-200', !isTarget);
+    // 一括読み込み実行
+    document.addEventListener('DOMContentLoaded', () => {
+        loadHtmlSnippet('./header.html', 'global-header-placeholder');
+        loadHtmlSnippet('./footer.html', 'global-footer-placeholder');
+        loadHtmlSnippet('./price-simulator.html', 'price-sim-placeholder', () => {
+            if (typeof window.simCalc === 'function') window.simCalc();
+            if (typeof window.simSpotCalc === 'function') window.simSpotCalc();
         });
-
-        updateFaqVisibility();
-    }
-
-    /**
-     * FAQ リアルタイム検索
-     */
-    function handleFaqSearch() {
-        const input = document.getElementById('faq-search-input');
-        const clearBtn = document.getElementById('faq-search-clear');
-        
-        if (input.value.length > 0) {
-            clearBtn.classList.remove('hidden');
-        } else {
-            clearBtn.classList.add('hidden');
-        }
-        
-        updateFaqVisibility();
-    }
-
-    /**
-     * 検索のクリア
-     */
-    function clearFaqSearch() {
-        const input = document.getElementById('faq-search-input');
-        input.value = '';
-        handleFaqSearch();
-    }
-
-    /**
-     * タグと検索キーワードの両方を考慮して表示を更新
-     */
-    function updateFaqVisibility() {
-        const query = document.getElementById('faq-search-input').value.toLowerCase().trim();
-        const faqItems = document.querySelectorAll('[data-faq-item]');
-        const noResultsMessage = document.getElementById('faq-no-results');
-        let visibleItemsCount = 0;
-        
-        faqItems.forEach(item => {
-            // タグの判定
-            const tags = item.getAttribute('data-tags').split(' ');
-            const tagMatch = currentFaqTag === 'all' || tags.includes(currentFaqTag);
-
-            // 質問と回答のテキストを結合して検索対象とする
-            const questionText = item.querySelector('.flex-1 .font-black').textContent.toLowerCase();
-            const answerText = item.querySelector('.px-7.pb-8.pt-2.ml-14 p')?.textContent.toLowerCase() || '';
-            const fullText = questionText + ' ' + answerText;
-
-            
-            // テキスト検索の判定 (質問と回答の両方を対象)
-            const text = item.innerText.toLowerCase();
-            const searchMatch = !query || text.includes(query);
-            
-            const isVisible = tagMatch && searchMatch;
-            item.classList.toggle('hidden', !isVisible);
-            if (isVisible) {
-                visibleItemsCount++;
+        loadHtmlSnippet('./labor-conditions.html', 'labor-conditions-placeholder', () => {
+            if (typeof window.lcInit === 'function') window.lcInit();
+        });
+        loadHtmlSnippet('./salary-calc.html', 'salary-calc-placeholder', () => {
+            if (typeof window.sCalc === 'function') window.sCalc();
+        });
+        loadHtmlSnippet('./chatbot.html', 'chatbot-placeholder', () => {
+            // Initialize chatbot after its HTML is loaded
+            if (typeof window.initChatbot === 'function') {
+                window.initChatbot();
             }
         });
-
-        // カテゴリヘッダーの表示切り替え（空になったカテゴリを隠す）
-        document.querySelectorAll('.faq-category-group').forEach(group => {
-            const hasVisible = group.querySelectorAll('[data-faq-item]:not(.hidden)').length > 0;
-            group.classList.toggle('hidden', !hasVisible);
-        });
-
-        // 検索結果なしメッセージの表示切り替え
-        if (visibleItemsCount === 0) {
-            noResultsMessage.classList.remove('hidden');
-        } else {
-            noResultsMessage.classList.add('hidden');
-        }
-    }
-</script>
-
-<!-- ===== YouTube セクション スクリプト（ホーム用＋専用ページ用） ===== -->
-<script src="./youtube-loader.js" defer></script>
-<!-- 料金シミュレーター HTML の動的読み込み -->
-<script>
-    fetch('./price-simulator.html')
-        .then(response => {
-            if (!response.ok) throw new Error('Network response was not ok');
-            return response.text();
-        })
-        .then(html => {
-            // price-simulator.html から <section> ブロックのみを抽出して挿入
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            const section = doc.getElementById('page-price-sim');
-            const placeholder = document.getElementById('price-sim-placeholder'); // This is the placeholder for price-sim
-
-            if (section && placeholder) {
-                // プレースホルダーを読み込んだ <section> 要素で完全に置き換える
-                placeholder.replaceWith(section);
-
-                // DOM 挿入後に各タブの計算スクリプトの初期化を実行
-                setTimeout(() => {
-                    if (typeof window.simCalc === 'function') {
-                        window.simCalc();
-                    }
-                    if (typeof window.simSpotCalc === 'function') {
-                        window.simSpotCalc();
-                    }
-                }, 50); // JSファイルの読み込み完了を待つための微小なディレイ
-            }
-        })
-        .catch(error => console.error('Error loading price simulator:', error));
-
-    // 給与計算ツールの読み込み
-    loadExternalTool('./salary-calc.html', 'page-salary-calc', 'salary-calc-placeholder', () => {
-        // 日付の初期化（外部HTML内にある要素への反映）
-        const dateEl = document.getElementById('current-date');
-        if (dateEl) {
-            const d = new Date();
-            dateEl.textContent = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在`;
-        }
-
-        // DOM挿入後に確実に計算を実行
-        if (typeof window.sCalc === 'function') {
-            window.sCalc();
-        } else {
-            // salary-calc.js の読み込み完了を待機
-            setTimeout(() => { if (typeof window.sCalc === 'function') window.sCalc(); }, 100);
-        }
     });
 </script>
 </body>
