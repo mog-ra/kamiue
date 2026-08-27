@@ -1219,19 +1219,19 @@ const COLUMNS = [
     },
     {
         id: 15,
-        title: 'カスタマーハラスメント・就活セクハラ防止措置2026完全対応 ～就業規則に追加すべき条文例付き～',
-        excerpt: '2026年10月施行の労働施策総合推進法改正で、カスタマーハラスメント（カスハラ）と就活セクハラ対策が全企業で義務化されます。現場対応マニュアル・就業規則条文例・相談窓口整備の具体策を解説します。',
+        title: 'カスタマーハラスメント・就活セクハラ防止措置2026完全対応 ～施行直前の実務チェックリスト＆条文例付き～',
+        excerpt: '令和8年（2026年）10月施行の労働施策総合推進法改正で、カスタマーハラスメント（カスハラ）と就活セクハラ対策が全企業で義務化されます。施行直前に確認すべき実務チェックリスト・就業規則条文例・相談窓口整備の具体策を解説します。',
         category: '法令遵守',
         emoji: '😠',
-        date: '2026年3月',
+        date: '2026年8月',
         isNew: true,
-        readTime: '9分',
+        readTime: '10分',
         contact: 'カスハラ対策規程の作成・研修を相談する',
         body: `
-<p class="text-lg text-gray-700 leading-relaxed mb-8 font-medium">2026年10月から「カスタマーハラスメント（カスハラ）」および「求職者等に対するセクシャルハラスメント（就活セクハラ）」対策が、<strong>全企業で雇用管理上の措置義務</strong>となります。顧客からの暴言・過度な要求・長時間拘束や、採用過程でのセクハラが従業員の就業環境を害する場合、企業は毅然とした対応と被害者保護を講じなければなりません。未対応は厚生労働大臣からの勧告・企業名公表リスクがあります。</p>
+<p class="text-lg text-gray-700 leading-relaxed mb-8 font-medium">令和8年（2026年）10月から「カスタマーハラスメント（カスハラ）」および「求職者等に対するセクシャルハラスメント（就活セクハラ）」対策が、<strong>全企業で雇用管理上の措置義務</strong>となります。顧客からの暴言・過度な要求・長時間拘束や、採用過程でのセクハラが従業員の就業環境を害する場合、企業は毅然とした対応と被害者保護を講じなければなりません。未対応は厚生労働大臣からの勧告・企業名公表リスクがあります。施行まで残りわずかとなったため、今すぐ準備状況を確認しましょう。</p>
 
 <div class="bg-red-50 border-l-4 border-red-500 rounded-r-xl p-5 mb-8">
-  <p class="font-black text-red-800 mb-2">🚨 2026年10月義務化のポイント</p>
+  <p class="font-black text-red-800 mb-2">🚨 令和8年10月義務化のポイント</p>
   <p class="text-gray-700 text-sm leading-relaxed">・顧客等からの著しい迷惑行為（カスハラ）の防止措置義務<br>・求職者・労働者候補者に対するセクハラ防止措置義務<br>・方針明確化、周知、相談窓口設置、再発防止措置が必須</p>
 </div>
 
@@ -1264,10 +1264,40 @@ const COLUMNS = [
   </div>
 </div>
 
+<div class="bg-blue-50 rounded-2xl p-6 mb-8">
+  <h2 class="text-xl font-black text-blue-900 mb-4">✅ 施行直前（令和8年10月）実務チェックリスト</h2>
+  <div class="space-y-3">
+    <label class="flex items-start gap-3 bg-white rounded-xl p-4 border border-blue-100 cursor-pointer hover:border-blue-400 transition">
+      <input type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-900">
+      <span class="text-sm text-gray-700">就業規則にカスハラ防止・就活セクハラ防止の条文を追加した</span>
+    </label>
+    <label class="flex items-start gap-3 bg-white rounded-xl p-4 border border-blue-100 cursor-pointer hover:border-blue-400 transition">
+      <input type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-900">
+      <span class="text-sm text-gray-700">社内・外部の相談窓口を設置し、全従業員へ周知した</span>
+    </label>
+    <label class="flex items-start gap-3 bg-white rounded-xl p-4 border border-blue-100 cursor-pointer hover:border-blue-400 transition">
+      <input type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-900">
+      <span class="text-sm text-gray-700">「正当なクレーム」と「カスハラ」の境界線・報告フロー・記録方法を明文化した対応マニュアルを整備した</span>
+    </label>
+    <label class="flex items-start gap-3 bg-white rounded-xl p-4 border border-blue-100 cursor-pointer hover:border-blue-400 transition">
+      <input type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-900">
+      <span class="text-sm text-gray-700">現場担当者向け「毅然対応スキル」研修・管理職向け「被害者ケア」研修を実施した</span>
+    </label>
+    <label class="flex items-start gap-3 bg-white rounded-xl p-4 border border-blue-100 cursor-pointer hover:border-blue-400 transition">
+      <input type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-900">
+      <span class="text-sm text-gray-700">求人票・採用サイト等で就活セクハラ防止方針を明確化し、求職者に周知した</span>
+    </label>
+    <label class="flex items-start gap-3 bg-white rounded-xl p-4 border border-blue-100 cursor-pointer hover:border-blue-400 transition">
+      <input type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-900">
+      <span class="text-sm text-gray-700">相談内容・対応経過を記録し、再発防止措置を検討する体制を整えた</span>
+    </label>
+  </div>
+</div>
+
 <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-8">
   <p class="text-amber-900 text-sm leading-relaxed">
     <span class="font-black text-base">💡 神植からのアドバイス</span><br><br>
-    カスハラは「顧客だから仕方ない」では済みません。従業員のメンタルヘルス悪化・離職・労災リスクを防ぐため、就業規則改定とマニュアル整備を今すぐ進めましょう。条文例提供・研修資料作成・外部窓口提携まで一括サポートします。早期対応が企業防衛の鍵です。
+    カスハラは「顧客だから仕方ない」では済みません。施行までの残り期間で、就業規則改定・対応マニュアル整備・相談窓口の周知・研修実施のすべてを終える必要があります。上記チェックリストに未チェックの項目がある場合は、今すぐご相談ください。条文例提供・研修資料作成・外部窓口提携まで一括サポートします。早期対応が企業防衛の鍵です。
   </p>
 </div>
 `
